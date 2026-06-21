@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moments Atelier — Event Design &amp; Experience Studio</title>
+<meta name="description" content="Moments Atelier designs weddings, parties and celebrations as a complete guest experience — entry, entertainment, dining and departure — crafted as one seamless evening.">
+<meta name="theme-color" content="#130224">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moments Atelier — Crafting Unforgettable Moments">
+<meta property="og:description" content="From the first step in, to the last goodbye — Moments Atelier designs every zone, cue and detail of your event.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicons -->
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --ink:        #130224;
+    --ink-soft:   #1B0830;
+    --plum:       #1F0E36;
+    --plum-light: #2A1645;
+    --ivory:      #FAF6EC;
+    --ivory-dim:  #F1E9D6;
+    --gold-deep:  #A87A2E;
+    --gold:       #C9974B;
+    --gold-bright:#E8C77A;
+    --gold-pale:  #D9B879;
+    --cream:      #F3ECDD;
+    --text-onlight:      #2A1230;
+    --text-onlight-soft: #6B5A6F;
+    --line-onlight: rgba(42,18,48,0.14);
+    --line-ondark:  rgba(232,199,122,0.22);
+
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Jost', sans-serif;
+
+    --max-w: 1160px;
+    --radius: 2px;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--text-onlight);
+    font-family:var(--font-body);
+    font-weight:300;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  h1,h2,h3{ margin:0; font-family:var(--font-display); font-weight:500; }
+  p{ margin:0; }
+  button{ font-family:inherit; cursor:pointer; }
+  .container{ max-width:var(--max-w); margin:0 auto; padding:0 32px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ============ TYPE HELPERS ============ */
+  .eyebrow{
+    font-family:var(--font-body);
+    font-size:12.5px;
+    font-weight:500;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+  }
+  section[data-theme="dark"] .eyebrow{ color:var(--gold-bright); }
+
+  .ornament{ display:flex; align-items:center; justify-content:center; gap:14px; margin:18px 0 0; }
+  .ornament .line{ height:1px; width:46px; background:linear-gradient(90deg, transparent, currentColor); opacity:0.55; }
+  .ornament .line.right{ background:linear-gradient(90deg, currentColor, transparent); }
+  .ornament svg{ width:13px; height:13px; flex-shrink:0; }
+  .ornament{ color:var(--gold-deep); }
+  section[data-theme="dark"] .ornament{ color:var(--gold); }
+
+  .section-head{ max-width:640px; margin:0 auto 64px; text-align:center; }
+  .section-head h2{ font-size:clamp(32px,4.2vw,46px); margin-top:14px; letter-spacing:0.01em; }
+  .section-head .lede{ margin-top:20px; font-size:16.5px; line-height:1.75; color:var(--text-onlight-soft); }
+  section[data-theme="dark"] .section-head .lede{ color:rgba(243,236,221,0.72); }
+  section[data-theme="dark"] .section-head h2{ color:var(--cream); }
+
+  section{ position:relative; padding:108px 0; }
+  section[data-theme="dark"]{ background:var(--ink); color:var(--cream); }
+  section[data-theme="light"]{ background:var(--ivory); color:var(--text-onlight); }
+
+  /* ============ BUTTONS ============ */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:16px 34px;
+    font-family:var(--font-body); font-size:13px; font-weight:500;
+    letter-spacing:0.18em; text-transform:uppercase;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .35s ease, box-shadow .35s ease, background .35s ease, color .35s ease, border-color .35s ease;
+    white-space:nowrap;
+  }
+  .btn-gold{
+    background:linear-gradient(135deg, var(--gold-bright), var(--gold) 60%, var(--gold-deep));
+    color:var(--ink);
+    box-shadow:0 8px 24px -10px rgba(201,151,75,0.55);
+  }
+  .btn-gold:hover{ transform:translateY(-2px); box-shadow:0 14px 30px -10px rgba(201,151,75,0.65); }
+  .btn-ghost-dark{ border-color:rgba(232,199,122,0.45); color:var(--cream); background:transparent; }
+  .btn-ghost-dark:hover{ border-color:var(--gold-bright); background:rgba(232,199,122,0.08); transform:translateY(-2px); }
+  .btn-ghost-light{ border-color:rgba(42,18,48,0.3); color:var(--text-onlight); background:transparent; }
+  .btn-ghost-light:hover{ border-color:var(--gold-deep); background:rgba(168,122,46,0.07); transform:translateY(-2px); }
+  .btn svg{ width:16px; height:16px; flex-shrink:0; }
+  .btn:focus-visible, a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  /* ============ HEADER ============ */
+  .site-header{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    padding:18px 0;
+    background:rgba(19,2,36,0.0);
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;
+  }
+  .site-header.is-scrolled{
+    background:rgba(19,2,36,0.86);
+    backdrop-filter:blur(14px);
+    padding:12px 0;
+    box-shadow:0 8px 30px -18px rgba(0,0,0,0.6);
+    border-bottom:1px solid rgba(232,199,122,0.12);
+  }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .brand{ display:flex; align-items:center; gap:11px; }
+  .brand img{ height:34px; width:auto; transition:height .4s ease; }
+  .site-header.is-scrolled .brand img{ height:30px; }
+  .brand-word{ display:flex; flex-direction:column; line-height:1; }
+  .brand-word .name{ font-family:var(--font-display); font-size:19px; letter-spacing:0.06em; color:var(--cream); }
+  .brand-word .tag{ font-family:var(--font-body); font-size:8.5px; letter-spacing:0.22em; color:var(--gold); margin-top:4px; text-transform:uppercase; }
+
+  .main-nav{ display:flex; align-items:center; gap:40px; }
+  .main-nav a{
+    font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:rgba(243,236,221,0.82);
+    position:relative; padding:4px 0; transition:color .3s ease;
+  }
+  .main-nav a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-2px; height:1px; background:var(--gold-bright);
+    transform:scaleX(0); transform-origin:left; transition:transform .35s ease;
+  }
+  .main-nav a:hover{ color:var(--gold-bright); }
+  .main-nav a:hover::after{ transform:scaleX(1); }
+
+  .header-actions{ display:flex; align-items:center; gap:18px; }
+  .header-actions .btn{ padding:12px 26px; font-size:11.5px; }
+
+  .menu-toggle{
+    display:none; background:none; border:1px solid rgba(232,199,122,0.4); border-radius:var(--radius);
+    width:42px; height:42px; align-items:center; justify-content:center; flex-direction:column; gap:5px;
+  }
+  .menu-toggle span{ width:18px; height:1px; background:var(--gold-bright); transition:transform .3s ease, opacity .3s ease; }
+  .menu-toggle.is-open span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+  .menu-toggle.is-open span:nth-child(2){ opacity:0; }
+  .menu-toggle.is-open span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+
+  .mobile-nav{
+    display:none; position:fixed; top:0; right:0; bottom:0; width:min(320px,82vw); z-index:199;
+    background:var(--ink-soft); border-left:1px solid rgba(232,199,122,0.15);
+    padding:100px 32px 40px; flex-direction:column; gap:28px;
+    transform:translateX(100%); transition:transform .45s cubic-bezier(.22,1,.36,1);
+    box-shadow:-30px 0 60px -30px rgba(0,0,0,0.6);
+  }
+  .mobile-nav.is-open{ transform:translateX(0); }
+  .mobile-nav a{ font-family:var(--font-display); font-size:22px; color:var(--cream); }
+  .mobile-nav .btn{ margin-top:12px; align-self:flex-start; }
+  .nav-backdrop{ display:none; position:fixed; inset:0; background:rgba(8,1,17,0.55); z-index:198; opacity:0; pointer-events:none; transition:opacity .4s ease; }
+  .nav-backdrop.is-open{ display:block; opacity:1; pointer-events:auto; }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative; min-height:100svh; display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 38%, rgba(201,151,75,0.16), transparent 70%),
+      radial-gradient(ellipse 90% 60% at 50% 100%, rgba(58,22,86,0.55), transparent 70%),
+      var(--ink);
+    overflow:hidden; padding:160px 24px 100px; text-align:center;
+  }
+  .hero-inner{ position:relative; z-index:3; max-width:780px; margin:0 auto; }
+  .hero-logo{ width:188px; margin:0 auto 38px; opacity:0; animation:heroLogoIn 1.3s cubic-bezier(.22,1,.36,1) 0.15s forwards; }
+  .hero-eyebrow{ opacity:0; animation:heroFadeUp 1s ease 0.55s forwards; }
+  .hero h1{
+    margin-top:22px; font-size:clamp(36px,6vw,68px); line-height:1.08; color:var(--cream); letter-spacing:0.005em;
+    opacity:0; animation:heroFadeUp 1s ease 0.75s forwards;
+  }
+  .hero h1 em{ font-style:italic; color:var(--gold-bright); }
+  .hero .sub{
+    margin:26px auto 0; max-width:560px; font-size:17px; line-height:1.75; color:rgba(243,236,221,0.78);
+    opacity:0; animation:heroFadeUp 1s ease 0.95s forwards;
+  }
+  .hero .cta-row{
+    margin-top:42px; display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap;
+    opacity:0; animation:heroFadeUp 1s ease 1.15s forwards;
+  }
+  .hero .micro-note{
+    margin-top:18px; font-size:12px; letter-spacing:0.06em; color:rgba(243,236,221,0.45);
+    opacity:0; animation:heroFadeUp 1s ease 1.3s forwards;
+  }
+
+  @keyframes heroLogoIn{ from{ opacity:0; transform:translateY(14px) scale(0.94);} to{ opacity:1; transform:translateY(0) scale(1);} }
+  @keyframes heroFadeUp{ from{ opacity:0; transform:translateY(16px);} to{ opacity:1; transform:translateY(0);} }
+
+  .sparkle{ position:absolute; color:var(--gold-bright); opacity:0; animation:twinkle 4.5s ease-in-out infinite; pointer-events:none; z-index:2; }
+  .sparkle svg{ width:100%; height:100%; display:block; }
+  @keyframes twinkle{ 0%,100%{ opacity:0; transform:scale(0.6) rotate(0deg);} 50%{ opacity:0.85; transform:scale(1) rotate(8deg);} }
+
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:3;
+    display:flex; flex-direction:column; align-items:center; gap:8px; color:rgba(243,236,221,0.5);
+    font-size:10px; letter-spacing:0.24em; text-transform:uppercase;
+    opacity:0; animation:heroFadeUp 1s ease 1.5s forwards;
+  }
+  .scroll-cue .stick{ width:1px; height:30px; background:linear-gradient(180deg, var(--gold-bright), transparent); animation:stickPulse 2.2s ease-in-out infinite; }
+  @keyframes stickPulse{ 0%,100%{ opacity:0.3;} 50%{ opacity:1;} }
+
+  /* ============ SERVICES ============ */
+  .zone-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line-onlight); border:1px solid var(--line-onlight); }
+  .zone-card{ background:var(--ivory); padding:42px 30px; display:flex; flex-direction:column; gap:18px; transition:background .4s ease; }
+  .zone-card:hover{ background:var(--ivory-dim); }
+  .zone-card .icon{ width:34px; height:34px; color:var(--gold-deep); }
+  .zone-card .icon svg{ width:100%; height:100%; }
+  .zone-card h3{ font-size:21px; font-weight:500; }
+  .zone-card p{ font-size:14.5px; line-height:1.7; color:var(--text-onlight-soft); }
+
+  .touches{ margin-top:90px; }
+  .touches-head{ text-align:center; margin-bottom:40px; }
+  .touches-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:36px; }
+  .touch-item{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px; }
+  .touch-item .icon{ width:30px; height:30px; color:var(--gold-deep); }
+  .touch-item .icon svg{ width:100%; height:100%; }
+  .touch-item span{ font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-onlight); }
+
+  /* ============ ATMOSPHERE ============ */
+  .atmosphere{ text-align:center; }
+  .mood-words{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:center; gap:0 26px; margin:18px 0 36px; }
+  .mood-words .w{ font-family:var(--font-display); font-size:clamp(40px,8vw,92px); line-height:1.05; }
+  .mood-words .w1{ font-weight:400; color:var(--gold-pale); }
+  .mood-words .w2{ font-style:italic; font-weight:500; color:var(--cream); }
+  .mood-words .w3{ font-weight:600; color:var(--gold-bright); position:relative; }
+  .atmosphere .lede{ max-width:600px; margin:0 auto; font-size:16.5px; line-height:1.8; color:rgba(243,236,221,0.74); }
+
+  /* ============ JOURNEY (signature timeline) ============ */
+  .journey-track{ position:relative; margin-top:80px; }
+  .journey-line{
+    position:absolute; top:11px; left:6%; right:6%; height:1px;
+    background:repeating-linear-gradient(90deg, var(--gold-deep) 0 8px, transparent 8px 16px);
+    opacity:0.55;
+  }
+  .journey-grid{ position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .journey-stop{ display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .journey-marker{ width:23px; height:23px; margin-bottom:26px; color:var(--gold-deep); position:relative; z-index:2; background:var(--ivory); }
+  .journey-marker svg{ width:100%; height:100%; }
+  .journey-stop .stage{ font-size:11.5px; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-deep); }
+  .journey-stop .feel{ font-family:var(--font-display); font-size:30px; margin-top:10px; color:var(--text-onlight); }
+  .journey-stop p{ margin-top:14px; font-size:14px; line-height:1.7; color:var(--text-onlight-soft); max-width:230px; }
+
+  /* ============ CTA BAND ============ */
+  .cta-band{ text-align:center; }
+  .cta-band h2{ font-size:clamp(32px,4.5vw,50px); color:var(--cream); margin-top:14px; }
+  .cta-band .lede{ max-width:520px; margin:22px auto 0; color:rgba(243,236,221,0.72); font-size:16px; line-height:1.75; }
+  .cta-band .cta-row{ margin-top:40px; display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap; }
+  .cta-band .phone-line{ margin-top:30px; font-size:13px; letter-spacing:0.08em; color:rgba(243,236,221,0.5); }
+  .cta-band .phone-line a{ color:var(--gold-bright); }
+
+  /* ============ FOOTER ============ */
+  .site-footer{ background:var(--ink-soft); color:var(--cream); padding:80px 0 0; border-top:1px solid rgba(232,199,122,0.12); }
+  .footer-top{ display:flex; justify-content:space-between; gap:60px; flex-wrap:wrap; padding-bottom:60px; }
+  .footer-brand img{ height:54px; width:auto; margin-bottom:18px; }
+  .footer-brand .tag{ font-size:12.5px; letter-spacing:0.14em; color:var(--gold); text-transform:uppercase; max-width:240px; }
+  .footer-cols{ display:flex; gap:80px; flex-wrap:wrap; }
+  .footer-col h4{ font-family:var(--font-body); font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); margin:0 0 20px; font-weight:500; }
+  .footer-col ul{ display:flex; flex-direction:column; gap:13px; }
+  .footer-col a{ font-size:14.5px; color:rgba(243,236,221,0.78); transition:color .3s ease; }
+  .footer-col a:hover{ color:var(--gold-bright); }
+  .social-row{ display:flex; gap:14px; margin-top:4px; }
+  .social-btn{
+    width:42px; height:42px; border-radius:50%; border:1px solid rgba(232,199,122,0.35);
+    display:flex; align-items:center; justify-content:center; color:var(--gold-bright);
+    transition:background .3s ease, transform .3s ease, border-color .3s ease;
+  }
+  .social-btn svg{ width:18px; height:18px; }
+  .social-btn:hover{ background:rgba(232,199,122,0.12); transform:translateY(-3px); border-color:var(--gold-bright); }
+  .footer-bottom{
+    border-top:1px solid rgba(232,199,122,0.1); padding:26px 0; display:flex; justify-content:space-between;
+    align-items:center; flex-wrap:wrap; gap:12px; font-size:12px; color:rgba(243,236,221,0.45);
+  }
+  .footer-bottom .ornament{ margin:0; color:var(--gold-deep); }
+
+  /* ============ MODAL ============ */
+  .modal-backdrop{
+    position:fixed; inset:0; z-index:500; background:rgba(8,1,17,0.72); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+    opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s linear .35s;
+  }
+  .modal-backdrop.is-open{ opacity:1; visibility:visible; transition:opacity .35s ease; }
+  .modal-panel {
+  background: var(--ivory); 
+  width: min(680px, 100%); /* Increased width from 560px to 680px */
+  max-height: 90vh; /* Increased max-height from 86vh to 90vh */
+  border-radius: 6px; 
+  overflow: hidden;
+  display: flex; 
+  flex-direction: column; 
+  border: 1px solid rgba(201,151,75,0.4);
+  box-shadow: 0 40px 90px -20px rgba(0,0,0,0.7);
+  transform: translateY(18px) scale(0.98); 
+  transition: transform .4s cubic-bezier(.22,1,.36,1);
+}
+  .modal-backdrop.is-open .modal-panel{ transform:translateY(0) scale(1); }
+  .modal-head{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:22px 26px; background:var(--ink); border-bottom:1px solid rgba(232,199,122,0.18);
+  }
+  .modal-head h3{ color:var(--cream); font-size:19px; font-weight:500; }
+  .modal-head .sub{ display:block; margin-top:4px; font-family:var(--font-body); font-size:11px; letter-spacing:0.1em; color:rgba(243,236,221,0.5); text-transform:uppercase; }
+  .modal-close{
+    width:36px; height:36px; border-radius:50%; border:1px solid rgba(232,199,122,0.35); background:none;
+    color:var(--gold-bright); display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .modal-close:hover{ background:rgba(232,199,122,0.12); transform:rotate(90deg); }
+  .modal-close svg{ width:15px; height:15px; }
+  .modal-body { 
+  position: relative; 
+  flex: 1; 
+  min-height: 560px; /* Increased from 420px */
+  background: var(--ivory); 
+  overflow: hidden; 
+  -webkit-overflow-scrolling: touch; 
+}
+
+.modal-body iframe { 
+  position: absolute; /* Locks the iframe exactly to the container's edges */
+  top: 0;
+  left: 0;
+  width: 100%; 
+  height: 100%; 
+  border: 0; 
+  display: block; 
+}
+  .modal-loading{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    color:var(--text-onlight-soft); font-size:13px; letter-spacing:0.08em; transition:opacity .3s ease;
+  }
+  .modal-loading .spin{ width:26px; height:26px; border-radius:50%; border:2px solid var(--line-onlight); border-top-color:var(--gold-deep); animation:spin 0.9s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .modal-fallback{ padding:14px 26px 22px; text-align:center; font-size:12.5px; color:var(--text-onlight-soft); background:var(--ivory); }
+  .modal-fallback a{ color:var(--gold-deep); text-decoration:underline; text-underline-offset:3px; }
+  body.modal-open{ overflow:hidden; }
+
+  /* ============ SCROLL REVEAL ============ */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .reveal-stagger > *{ opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal-stagger.is-visible > *{ opacity:1; transform:translateY(0); }
+  .reveal-stagger.is-visible > *:nth-child(1){ transition-delay:.05s; }
+  .reveal-stagger.is-visible > *:nth-child(2){ transition-delay:.15s; }
+  .reveal-stagger.is-visible > *:nth-child(3){ transition-delay:.25s; }
+  .reveal-stagger.is-visible > *:nth-child(4){ transition-delay:.35s; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .main-nav{ display:none; }
+    .header-actions .btn{ display:none; }
+    .menu-toggle{ display:flex; }
+    .mobile-nav{ display:flex; flex-direction:column; }
+    .zone-grid{ grid-template-columns:repeat(2,1fr); }
+    .touches-row{ grid-template-columns:repeat(2,1fr); row-gap:34px; }
+    .journey-grid{ grid-template-columns:repeat(2,1fr); row-gap:54px; }
+    .journey-line{ display:none; }
+    .footer-top{ gap:40px; }
+  }
+  @media (max-width:640px){
+    .container{ padding:0 22px; }
+    section{ padding:84px 0; }
+    .zone-grid{ grid-template-columns:1fr; }
+    .touches-row{ grid-template-columns:repeat(2,1fr); }
+    .journey-grid{ grid-template-columns:1fr; row-gap:46px; }
+    .mood-words{ gap:8px 16px; }
+    .hero{ padding-top:140px; }
+    .hero-logo{ width:150px; }
+    .footer-bottom{ flex-direction:column; text-align:center; }
+    .header-actions{ gap:10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <img src="assets/monogram_transparent.webp" alt="Moments Atelier monogram">
+      <span class="brand-word">
+        <span class="name">Moments Atelier</span>
+        <span class="tag">Crafting Unforgettable Moments</span>
+      </span>
+    </a>
+    <nav class="main-nav">
+      <a href="#services">Services</a>
+      <a href="#atmosphere">Atmosphere</a>
+      <a href="#journey">The Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-gold js-open-form">Enquire Now</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#services">Services</a>
+  <a href="#atmosphere">Atmosphere</a>
+  <a href="#journey">The Journey</a>
+  <a href="#contact">Contact</a>
+  <button class="btn btn-gold js-open-form">Enquire Now</button>
+</nav>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-theme="dark">
+    <span class="sparkle" style="width:18px;height:18px; top:20%; left:14%; animation-delay:0s;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 C12 7 14 10 12 12 C14 14 12 17 12 24 C12 17 10 14 12 12 C10 10 12 7 12 0Z M0 12 C7 12 10 14 12 12 C14 14 17 12 24 12 C17 12 14 10 12 12 C10 14 7 12 0 12Z" opacity="0"/><path d="M12 1c.6 5 2 7.2 4 9-2 1.8-3.4 4-4 9-.6-5-2-7.2-4-9 2-1.8 3.4-4 4-9z"/></svg>
+    </span>
+    <span class="sparkle" style="width:12px;height:12px; top:65%; left:10%; animation-delay:1.4s;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.6 5 2 7.2 4 9-2 1.8-3.4 4-4 9-.6-5-2-7.2-4-9 2-1.8 3.4-4 4-9z"/></svg>
+    </span>
+    <span class="sparkle" style="width:15px;height:15px; top:24%; right:13%; animation-delay:2.4s;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.6 5 2 7.2 4 9-2 1.8-3.4 4-4 9-.6-5-2-7.2-4-9 2-1.8 3.4-4 4-9z"/></svg>
+    </span>
+    <span class="sparkle" style="width:10px;height:10px; top:70%; right:18%; animation-delay:3.3s;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.6 5 2 7.2 4 9-2 1.8-3.4 4-4 9-.6-5-2-7.2-4-9 2-1.8 3.4-4 4-9z"/></svg>
+    </span>
+
+    <div class="hero-inner">
+      <img class="hero-logo" src="assets/full_logo_transparent.webp" alt="Moments Atelier — Crafting Unforgettable Moments">
+      <p class="eyebrow hero-eyebrow">Event Design &amp; Experience Studio</p>
+      <h1>From the first step in,<br>to the <em>last goodbye.</em></h1>
+      <p class="sub">Moments Atelier shapes every zone, every cue and every quiet detail of your event — so guests don't just attend. They belong.</p>
+      <div class="cta-row">
+        <button class="btn btn-gold js-open-form">Enquire Now</button>
+        <a class="btn btn-ghost-dark" id="heroWhatsapp" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.84.5 3.56 1.36 5.04L2 22l5.21-1.46a9.9 9.9 0 0 0 4.83 1.23h.01c5.46 0 9.9-4.45 9.9-9.92C22 6.45 17.5 2 12.04 2zm0 17.96h-.01c-1.55 0-3.06-.42-4.38-1.2l-.31-.19-3.1.87.83-3.02-.2-.31a8.16 8.16 0 0 1-1.26-4.3c0-4.5 3.66-8.16 8.43-8.16 2.25 0 4.36.88 5.95 2.46a8.1 8.1 0 0 1 2.46 5.79c0 4.5-3.75 8.06-8.41 8.06z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+      <p class="micro-note">Takes less than 2 minutes to tell us about your event.</p>
+    </div>
+
+    <div class="scroll-cue"><span>Scroll</span><span class="stick"></span></div>
+  </section>
+
+  <!-- ============ SERVICES / ZONES ============ -->
+  <section data-theme="light" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What We Design</p>
+        <div class="ornament">
+          <span class="line"></span>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.6 5 2 7.2 4 9-2 1.8-3.4 4-4 9-.6-5-2-7.2-4-9 2-1.8 3.4-4 4-9z"/></svg>
+          <span class="line right"></span>
+        </div>
+        <h2>A Floor Plan Built Around&nbsp;Feeling</h2>
+        <p class="lede">Every event is a sequence of zones, and every zone has a job to do. We design each one with intention, then weave them into a single, seamless evening.</p>
+      </div>
+
+      <div class="zone-grid reveal">
+        <div class="zone-card">
+          <span class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 28V14a9 9 0 0 1 18 0v14"/><path d="M4 28h24"/><path d="M11 28V18.5"/><path d="M21 28V18.5"/></svg></span>
+          <h3>Entry Zone</h3>
+          <p>The first frame of the evening — décor and welcome that set the tone before a single word is spoken.</p>
+        </div>
+        <div class="zone-card">
+          <span class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="3.2"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M24.5 7.5l-2.8 2.8M10.3 21.7l-2.8 2.8"/></svg></span>
+          <h3>Entertainment Zone</h3>
+          <p>Curated activity that keeps energy moving through the night without ever feeling staged.</p>
+        </div>
+        <div class="zone-card">
+          <span class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="5" y="5" width="22" height="22" rx="3"/><circle cx="11" cy="11" r="1.3" fill="currentColor" stroke="none"/><circle cx="21" cy="11" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/><circle cx="11" cy="21" r="1.3" fill="currentColor" stroke="none"/><circle cx="21" cy="21" r="1.3" fill="currentColor" stroke="none"/></svg></span>
+          <h3>Game Zone</h3>
+          <p>Lighthearted play for guests of every age, placed where it adds joy rather than clutter.</p>
+        </div>
+        <div class="zone-card">
+          <span class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26 9 12h14l4 14"/><path d="M5 26h22"/><path d="M16 12V5"/><path d="M11 5h10"/></svg></span>
+          <h3>Stage Zone</h3>
+          <p>Where the night's biggest moments — speeches, performances, surprises — get the focus they deserve.</p>
+        </div>
+      </div>
+
+      <div class="touches reveal">
+        <div class="touches-head">
+          <p class="eyebrow">Signature Touches</p>
+          <div class="ornament"><span class="line"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.6 5 2 7.2 4 9-2 1.8-3.4 4-4 9-.6-5-2-7.2-4-9 2-1.8 3.4-4 4-9z"/></svg><span class="line right"></span></div>
+        </div>
+        <div class="touches-row">
+          <div class="touch-item">
+            <span class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 27V15a10 10 0 0 1 20 0v12"/><path d="M3 27h26"/></svg></span>
+            <span>Entrance Decor</span>
+          </div>
+          <div class="touch-item">
+            <span class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M16 16c2-3 1-7-2-8-3 1-3 5 0 8z"/><path d="M16 16c-2-3-1-7 2-8 3 1 3 5 0 8z"/><path d="M16 16c-3 2-7 1-8-2 1-3 5-3 8 0z"/><path d="M16 16c3 2 7 1 8-2-1-3-5-3-8 0z"/><circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/><path d="M16 17.5V26"/></svg></span>
+            <span>Floral Styling</span>
+          </div>
+          <div class="touch-item">
+            <span class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 23a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/><path d="M18 21V7l8-2v14"/><path d="M18 9 26 7"/></svg></span>
+            <span>Music Experience</span>
+          </div>
+          <div class="touch-item">
+            <span class="icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h5l2-3h10l2 3h5v15H4z"/><circle cx="16" cy="18.5" r="4.3"/></svg></span>
+            <span>Photo Areas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ATMOSPHERE ============ -->
+  <section data-theme="dark" id="atmosphere" class="atmosphere">
+    <div class="container">
+      <div class="section-head reveal" style="margin-bottom:0;">
+        <p class="eyebrow">The Mood</p>
+      </div>
+      <div class="mood-words reveal">
+        <span class="w w1">Bright.</span>
+        <span class="w w2">Playful.</span>
+        <span class="w w3">Emotional.</span>
+      </div>
+      <p class="lede reveal">These aren't three themes to choose between — they're a single dial we tune to your story. A baby shower leans bright. A sangeet leans playful. A farewell leans emotional. Most celebrations need all three, in different rooms, at different hours.</p>
+    </div>
+  </section>
+
+  <!-- ============ GUEST JOURNEY ============ -->
+  <section data-theme="light" id="journey">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">The Guest Journey</p>
+        <div class="ornament"><span class="line"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.6 5 2 7.2 4 9-2 1.8-3.4 4-4 9-.6-5-2-7.2-4-9 2-1.8 3.4-4 4-9z"/></svg><span class="line right"></span></div>
+        <h2>Four Moments, One Feeling</h2>
+        <p class="lede">Long after the décor is packed away, guests remember how they felt. We design backward from that feeling, at every stage of the evening.</p>
+      </div>
+
+      <div class="journey-track reveal">
+        <span class="journey-line" aria-hidden="true"></span>
+        <div class="journey-grid">
+          <div class="journey-stop">
+            <span class="journey-marker"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 14 10 20 12 14 14 12 20 10 14 4 12 10 10Z"/></svg></span>
+            <p class="stage">Arrival</p>
+            <h3 class="feel">Welcomed</h3>
+            <p>The first impression — décor, music and a warm greeting that says you're expected.</p>
+          </div>
+          <div class="journey-stop">
+            <span class="journey-marker"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 14 10 20 12 14 14 12 20 10 14 4 12 10 10Z"/></svg></span>
+            <p class="stage">Activity</p>
+            <h3 class="feel">Involved</h3>
+            <p>Games, entertainment and stage moments that pull guests in rather than asking them to watch.</p>
+          </div>
+          <div class="journey-stop">
+            <span class="journey-marker"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 14 10 20 12 14 14 12 20 10 14 4 12 10 10Z"/></svg></span>
+            <p class="stage">Dining</p>
+            <h3 class="feel">Comfortable</h3>
+            <p>A setting where food, flow and seating feel effortless, never rushed.</p>
+          </div>
+          <div class="journey-stop">
+            <span class="journey-marker"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 14 10 20 12 14 14 12 20 10 14 4 12 10 10Z"/></svg></span>
+            <p class="stage">Departure</p>
+            <h3 class="feel">Happy</h3>
+            <p>A send-off that closes the night the way it opened — with care.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BAND ============ -->
+  <section data-theme="dark" id="contact" class="cta-band">
+    <div class="container">
+      <p class="eyebrow reveal">Let's Begin</p>
+      <h2 class="reveal">Let's Design Your Next Moment</h2>
+      <p class="lede reveal">Tell us a little about your event and we'll schedule a call. It takes less than two minutes.</p>
+      <div class="cta-row reveal">
+        <button class="btn btn-gold js-open-form">Fill the Enquiry Form</button>
+        <a class="btn btn-ghost-dark" id="ctaWhatsapp" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.84.5 3.56 1.36 5.04L2 22l5.21-1.46a9.9 9.9 0 0 0 4.83 1.23h.01c5.46 0 9.9-4.45 9.9-9.92C22 6.45 17.5 2 12.04 2zm0 17.96h-.01c-1.55 0-3.06-.42-4.38-1.2l-.31-.19-3.1.87.83-3.02-.2-.31a8.16 8.16 0 0 1-1.26-4.3c0-4.5 3.66-8.16 8.43-8.16 2.25 0 4.36.88 5.95 2.46a8.1 8.1 0 0 1 2.46 5.79c0 4.5-3.75 8.06-8.41 8.06z"/></svg>
+          +91 95283 30033
+        </a>
+      </div>
+      <p class="phone-line reveal">Prefer to call? <a href="tel:+919528330033">+91 95283 30033</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/full_logo_transparent.webp" alt="Moments Atelier">
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#atmosphere">Atmosphere</a></li>
+            <li><a href="#journey">The Journey</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="tel:+919528330033">+91 95283 30033</a></li>
+            <li><a href="#" class="js-open-form">Enquiry Form</a></li>
+          </ul>
+          <div class="social-row">
+            <a class="social-btn" id="footerWhatsapp" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.84.5 3.56 1.36 5.04L2 22l5.21-1.46a9.9 9.9 0 0 0 4.83 1.23h.01c5.46 0 9.9-4.45 9.9-9.92C22 6.45 17.5 2 12.04 2zm0 17.96h-.01c-1.55 0-3.06-.42-4.38-1.2l-.31-.19-3.1.87.83-3.02-.2-.31a8.16 8.16 0 0 1-1.26-4.3c0-4.5 3.66-8.16 8.43-8.16 2.25 0 4.36.88 5.95 2.46a8.1 8.1 0 0 1 2.46 5.79c0 4.5-3.75 8.06-8.41 8.06z"/></svg>
+            </a>
+            <a class="social-btn" href="https://www.instagram.com/moments_atelier_?igsh=eXU2bHJ1ZzRiM25o" target="_blank" rel="noopener" aria-label="Visit Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Moments Atelier. All rights reserved.</span>
+      <div class="ornament"><span class="line"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.6 5 2 7.2 4 9-2 1.8-3.4 4-4 9-.6-5-2-7.2-4-9 2-1.8 3.4-4 4-9z"/></svg><span class="line right"></span></div>
+      <span>Crafting Unforgettable Moments</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ ENQUIRY MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="modalTitle">Tell Us About Your Event
+        <span class="sub">Takes less than 2 minutes</span>
+      </h3>
+      <button class="modal-close" id="modalClose" aria-label="Close form">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <div class="modal-loading" id="modalLoading"><span class="spin"></span><span>Loading form…</span></div>
+    </div>
+    <p class="modal-fallback">Form not loading? <a href="https://forms.gle/echfRgjmsEPh8Jo87" target="_blank" rel="noopener">Open it in a new tab</a> instead.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---- Config ----
+  var WHATSAPP_NUMBER = "919528330033";
+  var WHATSAPP_TEXT = encodeURIComponent("Hi! I'm interested in planning an event with Moments Atelier.");
+  var WHATSAPP_URL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + WHATSAPP_TEXT;
+  var FORM_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeONGcz2UVzE8ZGkEjb4JJTjeepDiEpJ-94EpQ8ivEDaTbwSg/viewform?embedded=true";
+
+  ["heroWhatsapp","ctaWhatsapp","footerWhatsapp"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.setAttribute("href", WHATSAPP_URL);
+  });
+
+  // ---- Header scroll state ----
+  var header = document.getElementById("siteHeader");
+  function onScroll(){
+    if(window.scrollY > 30){ header.classList.add("is-scrolled"); }
+    else{ header.classList.remove("is-scrolled"); }
+  }
+  document.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  // ---- Mobile nav ----
+  var menuToggle = document.getElementById("menuToggle");
+  var mobileNav = document.getElementById("mobileNav");
+  var navBackdrop = document.getElementById("navBackdrop");
+  function closeMobileNav(){
+    menuToggle.classList.remove("is-open");
+    mobileNav.classList.remove("is-open");
+    navBackdrop.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded","false");
+  }
+  function toggleMobileNav(){
+    var open = mobileNav.classList.toggle("is-open");
+    menuToggle.classList.toggle("is-open", open);
+    navBackdrop.classList.toggle("is-open", open);
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  menuToggle.addEventListener("click", toggleMobileNav);
+  navBackdrop.addEventListener("click", closeMobileNav);
+  mobileNav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMobileNav); });
+
+  // ---- Enquiry modal ----
+  var backdrop = document.getElementById("modalBackdrop");
+  var modalBody = document.getElementById("modalBody");
+  var modalClose = document.getElementById("modalClose");
+  var iframeLoaded = false;
+
+  function openModal(){
+    closeMobileNav();
+    backdrop.classList.add("is-open");
+    document.body.classList.add("modal-open");
+    if(!iframeLoaded){
+      var iframe = document.createElement("iframe");
+      iframe.src = FORM_EMBED_URL;
+      iframe.title = "Moments Atelier Enquiry Form";
+      iframe.addEventListener("load", function(){
+        var loading = document.getElementById("modalLoading");
+        if(loading) loading.style.opacity = "0";
+      });
+      modalBody.appendChild(iframe);
+      iframeLoaded = true;
+    }
+  }
+  function closeModal(){
+    backdrop.classList.remove("is-open");
+    document.body.classList.remove("modal-open");
+  }
+  document.querySelectorAll(".js-open-form").forEach(function(btn){
+    btn.addEventListener("click", function(e){ e.preventDefault(); openModal(); });
+  });
+  modalClose.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", function(e){ if(e.target === backdrop) closeModal(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && backdrop.classList.contains("is-open")) closeModal(); });
+
+  // ---- Scroll reveal ----
+  var revealEls = document.querySelectorAll(".reveal, .reveal-stagger");
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15, rootMargin:"0px 0px -60px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("is-visible"); });
+  }
+})();
+</script>
+
+</body>
+</html>
